@@ -45,14 +45,13 @@
         genAssert(sumDegrees.kratno(2), 'Сумма степеней должна быть чётной');
         genAssert(isGraphicalSequence(degrees), 'Набор степеней должен быть реализуем графом');
 
-        let abbreviations = { 2: 'две', 3: 'три', 4: 'четыре', 5: 'пять', 6: 'шесть', 7: 'семь' };
-        let instrumental = { 2: 'двумя', 3: 'тремя', 4: 'четырьмя', 5: 'пятью', 6: 'шестью', 7: 'семью' };
-        let genitive = { 3: 'трёх', 4: 'четырёх', 5: 'пяти', 6: 'шести', 7: 'семи', 8: 'восьми' };
+        // Числительные словами — ключи словаря lx (lib/lxchisl.js); падежные формы даёт sklonlxkand
+        let numeral = { 2: 'две', 3: 'три', 4: 'четыре', 5: 'пять', 6: 'шесть', 7: 'семь', 8: 'восемь' };
 
         NAtask.setTask({
-            text: 'Из десяти стран ' + abbreviations[firstCountries] + ' подписали договор о дружбе ровно с ' +
-                instrumental[firstDegree] + ' другими странами, а каждая из оставшихся ' +
-                genitive[otherCountries] + ' — ровно с ' + instrumental[secondDegree] + '. ' +
+            text: 'Из десяти стран ' + numeral[firstCountries] + ' подписали договор о дружбе ровно с ' +
+                sklonlxkand(numeral[firstDegree]).t + ' другими странами, а каждая из оставшихся ' +
+                sklonlxkand(numeral[otherCountries]).r + ' — ровно с ' + sklonlxkand(numeral[secondDegree]).t + '. ' +
                 'Сколько всего было подписано договоров?',
             answers: sumDegrees / 2,
         });
