@@ -26,9 +26,9 @@
 	let s = p.map((pi, i) => pi * c[i]).sum() / tickets;
 	genAssertZ1000(s, 'Ответ должен быть целым числом');
 
-	let pStr = p.map(x => x.toLocaleString('ru-RU'));
-	let cStr = c.map(x => x.toLocaleString('ru-RU'));
-	let tStr = tickets.toLocaleString('ru-RU');
+	let pStr = p.map(x => x.ts());
+	let cStr = c.map(x => x.ts());
+	let tStr = tickets.ts();
 
 	let y = ['Выигрыш (в рублях)'].concat(pStr).tr('th');
 	let z = [['Число выигрышных билетов'].concat(cStr).tr()];
@@ -41,11 +41,11 @@
 	if (displayMode === 0) {
 		condition = table;
 	} else {
-		condition = `на выигрыш в ${pStr[0]} рублей приходится ${cStr[0]} билетов,<br/>` +
-					`на выигрыш в ${pStr[1]} рублей приходится ${cStr[1]} билетов,<br/>` +
-					`на выигрыш в ${pStr[2]} рублей приходится ${cStr[2]} билетов,<br/>` +
-					`на выигрыш в ${pStr[3]} рублей приходится ${cStr[3]} билетов,<br/>` +
-					`на выигрыш в ${pStr[4]} рублей приходится ${cStr[4]} билетов.<br/>`;
+		condition = `на выигрыш в ${chislitlx(p[0], 'рубль', 'v')} приходится ${chislitlx(c[0], 'билет')},<br/>` +
+					`на выигрыш в ${chislitlx(p[1], 'рубль', 'v')} приходится ${chislitlx(c[1], 'билет')},<br/>` +
+					`на выигрыш в ${chislitlx(p[2], 'рубль', 'v')} приходится ${chislitlx(c[2], 'билет')},<br/>` +
+					`на выигрыш в ${chislitlx(p[3], 'рубль', 'v')} приходится ${chislitlx(c[3], 'билет')},<br/>` +
+					`на выигрыш в ${chislitlx(p[4], 'рубль', 'v')} приходится ${chislitlx(c[4], 'билет')}.<br/>`;
 	}
 
 	let analys = `Математическое ожидание случайной величины равно сумме произведений её возможных значений на вероятности этих значений.<br/>` +
@@ -53,7 +53,7 @@
 		`$$M(X) = ${pStr[0]} \\cdot \\frac{${cStr[0]}}{${tStr}} + ${pStr[1]} \\cdot \\frac{${cStr[1]}}{${tStr}} + ${pStr[2]} \\cdot \\frac{${cStr[2]}}{${tStr}} + ${pStr[3]} \\cdot \\frac{${cStr[3]}}{${tStr}} + ${pStr[4]} \\cdot \\frac{${cStr[4]}}{${tStr}} = ${s}$$`;
 
 	NAtask.setTask({
-		text: `Организаторы лотереи выпустили ${tStr} билетов. Выигрыши распределены следующим образом:<br/><br/>${condition}Найдите математическое ожидание величины «выигрыш на один билет». Ответ дайте в рублях.`,
+		text: `Организаторы лотереи выпустили ${chislitlx(tickets, 'билет')}. Выигрыши распределены следующим образом:<br/><br/>${condition}Найдите математическое ожидание величины «выигрыш на один билет». Ответ дайте в рублях.`,
 		answers: s,
 		analys: analys,
 		preference: [preference],
