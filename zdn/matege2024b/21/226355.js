@@ -30,11 +30,11 @@
         let totalPeople = firstSum + secondSum - x;
 
         let flatsWord = chislitlx(totalFlats, 'квартира', 'i');
-        let peopleWord = { 3: 'трёх', 4: 'четырёх' };
+        let peopleWord = sklonlxkand({ 3: 'три', 4: 'четыре' }[maxPeople]).r;
 
         NAtask.setTask({
             text: 'В доме всего ' + flatsWord + ', их номера от $1$ до $' + totalFlats + '$. ' +
-                'В каждой квартире живёт не меньше одного и не больше ' + peopleWord[maxPeople] + ' человек. ' +
+                'В каждой квартире живёт не меньше одного и не больше ' + peopleWord + ' человек. ' +
                 'В квартирах с $1$-й по $' + overlapEnd + '$-ю включительно живёт суммарно ' +
                 chislitlx(firstSum, 'человек') + ', а в квартирах с $' + overlapStart + '$-й по $' + totalFlats + '$-ю включительно живёт суммарно ' +
                 chislitlx(secondSum, 'человек') + '. Сколько всего человек живёт в этом доме?',
