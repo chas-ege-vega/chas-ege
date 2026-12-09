@@ -16,7 +16,7 @@
 				chislitM(bigPerExchange, 'большую фишку', 'большие фишки', 'больших фишек', true) +
 				', отдав ' + chislitM(smallPerExchange, 'маленькую', 'маленькие', 'маленьких', true) +
 				'. До обменов у ' + pupil.re + ' ' + chislit(chipsBefore, 'была', 'были', 'было') + ' ' +
-				chislitlx(chipsBefore, 'фишка', 'v$') +
+				chislitlx(chipsBefore, 'фишка', '$') +
 				' (среди них были и большие, и маленькие), а после стало $' + chipsAfter +
 				'$. Сколько обменов он совершил?',
 			answers: exchangesCount,
