@@ -13,7 +13,7 @@
 
 		NAtask.setTask({
 			text: pupil.ie.toZagl() + ' меняет маленькие фишки на большие. За один обмен он получает ' +
-				chislitM(bigPerExchange, 'большую фишку', 'большие фишки', 'больших фишек', true) +
+				chislitlx(bigPerExchange, 'большая фишка', 'v$') +
 				', отдав ' + chislitM(smallPerExchange, 'маленькую', 'маленькие', 'маленьких', true) +
 				'. До обменов у ' + pupil.re + ' ' + chislit(chipsBefore, 'была', 'были', 'было') + ' ' +
 				chislitlx(chipsBefore, 'фишка', '$') +
