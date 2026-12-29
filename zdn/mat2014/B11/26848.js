@@ -28,6 +28,7 @@
 					log: 1,
 				},
 			});
+			NAtask.modifiers.allDecimalsToStandard(true);
 			return;
 		}
 
