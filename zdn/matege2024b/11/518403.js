@@ -237,7 +237,7 @@
 			line(upperLeft, upperRight);
 		};
 
-		let stepDescription = variant === 0 ? 'Несколько ступеней' : chislitM(steps, 'ступень', 'ступени', 'ступеней');
+		let stepDescription = variant === 0 ? 'Несколько ступеней' : chislitlx(steps, 'ступень');
 		NAtask.setTask({
 			text: stepDescription + ' лестницы покрасили в тёмный цвет, как показано на рисунке (штриховкой). ' +
 				'Найдите площадь окрашенной поверхности, если глубина каждой ступеньки равна $' + depth + '$ см, ' +
