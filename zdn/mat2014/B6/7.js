@@ -7,7 +7,7 @@
 	const countries = sluchiz(om.strany.re, 3);
 	const target = sl(2);
 	const event = ['конференцию', 'семинар'].iz();
-	const order = ['первым', 'последним', 'предпоследним', 'вторым', 'третьим', sl(4, total) + '-м'].iz();
+	const order = ['первым', 'последним', 'предпоследним', 'вторым', 'третьим', ordinalNumber(sl(4, total), 't', 0)].iz();
 
 	NAtask.setTask({
 		text: `На ${event} приехали учёные из трёх стран: ${first} из ${countries[0]}, ${second} из ${countries[1]} и ${counts[2]} из ${countries[2]}. ` +
