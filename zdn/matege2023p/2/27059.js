@@ -78,7 +78,7 @@
 
 		NAinfo.requireApiVersion(0, 2);
 		NAtask.setTask({
-			text: name[0].ie.toZagl() + ' шара'+','.esli(randGiven == 4)+' ' + ['равен', 'равна'][name[0].rod] + ' $' + value[0] + '$. ' +
+			text: name[0].ie.toZagl() + ' шара'+','.esli(randGiven == 4)+' ' + selectParticipleGender('равен', name[0]) + ' $' + value[0] + '$. ' +
 				'Найдите ' + name[1].ve + ' шара.' + (' ' + ps).esli(ps),
 			answers: answer,
 			authors: ['Суматохина Александра'],
